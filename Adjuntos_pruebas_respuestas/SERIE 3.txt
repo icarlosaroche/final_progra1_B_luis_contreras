@@ -1,0 +1,13 @@
+SERIE 3
+
+1. Qué errores tiene este código al ejecutarlo?
+El error ocurre porque "tipo" nunca se le asigna un valor en el constructor, entonces cuando se llama .ToUpper() sobre ese campo que es null, el programa lanza una NullReferenceException en tiempo de ejecucion.
+
+2. Cómo mejoraría la clase Mascota en términos de encapsulamiento?
+Cambiaria los campos publicos a propiedades con private set y usaria un constructor que resiva todos los datos desde el inicio, asi no se pueden modificar los datos desde afuera de la clase directamente.
+
+3. Qué implicaciones tiene que Mascota sea una clase y no una struct?
+La clase es un tipo por referencia y el struct es por valor, se copia cada vez que se asigna. Para Mascota se recomiendo usar clase porque se va a guardar en listas y puede crecer con herencia despues.
+
+4. Cómo usaría ToString() correctamente para mostrar toda la información?
+Se sobreescribe con override en la clase y retorna un string con todos los datos formateados. Asi cuando se llama Console.WriteLine(m1) lo muestra automaticamente sin necesidad de llamar el metodo manualmente.
